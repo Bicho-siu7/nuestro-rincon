@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro rincón ✨</title>
+  <style>
+    :root {
+      --bg: #fff5f7;
+      --card: #ffffff;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: #ffe4e6;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f3d5dc;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffe4e9 0%, var(--bg) 55%, #fdf2f8 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 18px;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 24px;
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(225, 29, 72, 0.09);
+      border: 1px solid var(--border);
+    }
+
+    .barra-usuario {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .saludo-texto {
+      font-weight: 700;
+      color: var(--accent-hover);
+      font-size: 15px;
+    }
+
+    .acciones-barra {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secundario {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secundario:hover,
+    .btn-secundario.activo {
+      background: var(--accent-soft);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitulo {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Galería de imágenes */
+    .galeria-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0 22px;
+    }
+
+    @media (min-width: 520px) {
+      .galeria-box {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .foto-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .foto-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .foto-pie {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .banner-cuenta {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .banner-titulo {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    .grid-contador {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .caja-tiempo {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 6px;
+      border: 1px solid var(--border);
+    }
+
+    .numero-tiempo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .etiqueta-tiempo {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 24px 0 12px;
+    }
+
+    .calendario-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .calendario-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .mes-actual {
+      font-weight: 700;
+      font-size: 17px;
+      text-transform: capitalize;
+    }
+
+    .dias-semana,
+    .dias-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .dias-semana div {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .dia-btn {
+      aspect-ratio: 1 / 1;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .dia-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #fff0f3;
+    }
+
+    .dia-btn:disabled {
+      background: transparent;
+      cursor: default;
+    }
+
+    .dia-btn.hoy {
+      border-color: var(--accent-hover);
+      box-shadow: inset 0 0 0 1px var(--accent-hover);
+    }
+
+    .dia-btn.seleccionado {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .dia-btn.con-nota::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      bottom: 5px;
+    }
+
+    .dia-btn.seleccionado.con-nota::after {
+      background: #ffffff;
+    }
+
+    .detalle-dia {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .chips-antojo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--bg);
+      color: var(--accent-hover);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .btn-principal {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-principal:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-principal:active {
+      transform: scale(0.99);
+    }
+
+    .overlay-bienvenida {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .overlay-bienvenida.oculto {
+      display: none;
+    }
+
+    .tarjeta-bienvenida {
+      background: #fff;
+      max-width: 400px;
+      width: 100%;
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      border: 1px solid #e5e7eb;
+    }
+
+    .paso.oculto {
+      display: none;
+    }
+
+    .marca-broma {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #374151;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .titulo-login-broma {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: 22px;
+      color: #111827;
+    }
+
+    .sub-login-broma {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .enlace-pista {
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 0 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .enlace-pista:hover {
+      text-decoration: underline;
+    }
+
+    .pista-broma {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--accent-hover);
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .pill-usuario {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+      margin-top: 6px;
+    }
+
+    .btn-link-pequeno {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0;
+    }
+
+    .aviso {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 18px;
+      font-weight: 500;
+      display: none;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <!-- Reproductor de música de fondo (cambia "musica.mp3" por tu archivo o enlace) -->
+  <audio id="audioFondo" src="musica.mp3" loop preload="metadata"></audio>
+
+  <!-- Inicio en 2 pasos -->
+  <div id="overlayBienvenida" class="overlay-bienvenida">
+    <div class="tarjeta-bienvenida">
+      <div class="marca-broma">
+        <span>G</span>
+        <span>Iniciar sesión</span>
+      </div>
+
+      <div id="paso1" class="paso">
+        <h2 class="titulo-login-broma">Iniciar sesión</h2>
+        <p class="sub-login-broma">Escribe tu apodo o "correo" para continuar</p>
+
+        <form id="formPaso1">
+          <label for="entradaNombre">Apodo o correo de broma</label>
+          <input
+            type="text"
+            id="entradaNombre"
+            placeholder="Ej. Sofi o sofi@broma.com"
+            required
+            autocomplete="nickname"
+          />
+
+          <button type="button" id="btnPistaApodo" class="enlace-pista">
+            ¿Olvidaste tu apodo?
+          </button>
+          <div id="pistaApodo" class="pista-broma"></div>
+
+          <button type="submit" class="btn-principal">Siguiente</button>
+        </form>
+      </div>
+
+      <div id="paso2" class="paso oculto">
+        <h2 class="titulo-login-broma">Te damos la bienvenida</h2>
+        <div class="pill-usuario">
+          <span id="etiquetaApodoPaso2"></span>
+          <button type="button" id="btnVolverPaso1" class="btn-link-pequeno">Cambiar</button>
+        </div>
+
+        <form id="formPaso2">
+          <label for="entradaClaveBroma">Contraseña (de broma, no uses claves reales)</label>
+          <input
+            type="password"
+            id="entradaClaveBroma"
+            placeholder="Escribe una clave secreta de broma..."
+            required
+          />
+
+          <label for="entradaMensajeInicio">Déjame un mensaje al entrar</label>
+          <textarea
+            id="entradaMensajeInicio"
+            rows="2"
+            placeholder="Ej. ¡Ya entré! / ¿Qué tramas?"
+          ></textarea>
+
+          <button type="submit" class="btn-principal">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <main class="contenedor">
+    <div class="barra-usuario">
+      <span id="saludoUsuario" class="saludo-texto">¡Bienvenida!</span>
+      <div class="acciones-barra">
+        <button type="button" id="btnMusica" class="btn-secundario">🎵 Música: Off</button>
+        <button type="button" id="btnCambiarNombre" class="btn-secundario">Cambiar apodo</button>
+      </div>
+    </div>
+
+    <h1 id="tituloPrincipal">Nuestro rincón</h1>
+    <p id="subtituloPrincipal" class="subtitulo">
+      Explora el calendario, elige un día para nuestro plan y llena la encuesta cuando quieras.
+    </p>
+
+    <!-- Galería de imágenes (reemplaza foto1.jpg y foto2.jpg por tus imágenes) -->
+    <h2>🖼️ Nuestros recuerdos</h2>
+    <section class="galeria-box" aria-label="Galería de fotos">
+      <div class="foto-card">
+        <img src="foto1.jpg" alt="Recuerdo 1" onerror="this.style.display='none'; this.nextElementSibling.textContent='Agrega foto1.jpg en la carpeta del proyecto';" />
+        <div class="foto-pie">Un momento especial ✨</div>
+      </div>
+      <div class="foto-card">
+        <img src="foto2.jpg" alt="Recuerdo 2" onerror="this.style.display='none'; this.nextElementSibling.textContent='Agrega foto2.jpg en la carpeta del proyecto';" />
+        <div class="foto-pie">Próxima aventura juntos 💕</div>
+      </div>
+    </section>
+
+    <!-- Cuenta regresiva para cada día 22 del mes -->
+    <section class="banner-cuenta" aria-label="Cuenta regresiva">
+      <div id="etiquetaMeta" class="banner-titulo">⏳ Cuenta regresiva para el próximo día 22</div>
+      <div class="grid-contador">
+        <div class="caja-tiempo"><span id="dias" class="numero-tiempo">0</span><span class="etiqueta-tiempo">Días</span></div>
+        <div class="caja-tiempo"><span id="horas" class="numero-tiempo">0</span><span class="etiqueta-tiempo">Horas</span></div>
+        <div class="caja-tiempo"><span id="minutos" class="numero-tiempo">0</span><span class="etiqueta-tiempo">Min</span></div>
+        <div class="caja-tiempo"><span id="segundos" class="numero-tiempo">0</span><span class="etiqueta-tiempo">Seg</span></div>
+      </div>
+    </section>
+
+    <!-- Calendario interactivo -->
+    <h2>📅 Calendario interactivo</h2>
+    <section class="calendario-box">
+      <div class="calendario-header">
+        <button type="button" id="btnMesAnterior" class="btn-secundario">← Mes ant.</button>
+        <div id="mesActual" class="mes-actual">Mes Año</div>
+        <button type="button" id="btnMesSiguiente" class="btn-secundario">Mes sig. →</button>
+      </div>
+
+      <div class="dias-semana">
+        <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+      </div>
+      <div id="diasGrid" class="dias-grid"></div>
+
+      <div id="detalleDia" class="detalle-dia">
+        Toca un día del calendario para elegirlo como fecha tentativa de plan.
+      </div>
+    </section>
+
+    <!-- Encuesta -->
+    <h2>💌 Encuesta y planes</h2>
+    <form id="formEncuesta">
+      <input type="hidden" id="apodoOculto" name="apodo" />
+
+      <label for="fechaElegida">Día elegido en el calendario</label>
+      <input type="text" id="fechaElegida" name="fecha_elegida" readonly placeholder="Toca un día arriba" />
+
+      <label for="planFavorito">¿Qué plan te gustaría hacer?</label>
+      <select id="planFavorito" name="plan_favorito">
+        <option value="Salir a caminar y tomar algo">Salir a caminar y tomar algo</option>
+        <option value="Noche de películas en casa">Noche de películas en casa</option>
+        <option value="Ir a comer algo rico">Ir a comer algo rico</option>
+        <option value="Cita sorpresa">Cita sorpresa</option>
+      </select>
+
+      <label for="antojo">¿Qué antojo tienes hoy?</label>
+      <input type="text" id="antojo" name="antojo" placeholder="Escribe un antojo o toca una opción rápida..." />
+      <div class="chips-antojo">
+        <button type="button" class="chip" data-antojo="Helado">🍨 Helado</button>
+        <button type="button" class="chip" data-antojo="Chocolate">🍫 Chocolate</button>
+        <button type="button" class="chip" data-antojo="Café o té">☕ Café o té</button>
+        <button type="button" class="chip" data-antojo="Algo salado">🍟 Algo salado</button>
+      </div>
+
+      <label for="animo">¿Cómo está tu ánimo hoy?</label>
+      <select id="animo" name="animo">
+        <option value="Con muchas ganas de salir">Con muchas ganas de salir</option>
+        <option value="Tranquila y relajada">Tranquila y relajada</option>
+        <option value="Cansada pero con ganas de charla">Cansada pero con ganas de charla</option>
+      </select>
+
+      <label for="mensaje">Déjame un mensaje o idea extra</label>
+      <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribe lo que quieras aquí..."></textarea>
+
+      <button type="submit" class="btn-principal">Enviar respuestas</button>
+    </form>
+
+    <div id="avisoGuardado" class="aviso"></div>
+  </main>
+
+  <script>
+    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbxl7betdlYGKcs6SJcwtNV7XAWJteyCQktQJAWEVSOLpluk_-bvPBOfxlFsi_s_ah2z/exec";
+
+    function obtenerProximoDia22() {
+      const ahora = new Date();
+      let anio = ahora.getFullYear();
+      let mes = ahora.getMonth();
+      let objetivo = new Date(anio, mes, 22, 0, 0, 0);
+
+      if (objetivo <= ahora) {
+        mes += 1;
+        if (mes > 11) {
+          mes = 0;
+          anio += 1;
+        }
+        objetivo = new Date(anio, mes, 22, 0, 0, 0);
+      }
+      return objetivo;
+    }
+
+    const FECHA_OBJETIVO = obtenerProximoDia22();
+    const nombreMesMeta = FECHA_OBJETIVO.toLocaleDateString("es-ES", { month: "long" });
+    const TITULO_META = `⏳ Cuenta regresiva para el 22 de ${nombreMesMeta}`;
+
+    const NOTAS_PREDEFINIDAS = {};
+
+    const CLAVE_APODO = "apodo_invitada";
+    const CLAVE_MENSAJE_INICIO = "mensaje_inicio_invitada";
+
+    const audioFondo = document.getElementById("audioFondo");
+    const btnMusica = document.getElementById("btnMusica");
+    let reproduciendoMusica = false;
+
+    function actualizarEstadoMusica() {
+      btnMusica.textContent = reproduciendoMusica ? "🎵 Música: On" : "🎵 Música: Off";
+      btnMusica.classList.toggle("activo", reproduciendoMusica);
+    }
+
+    async function alternarMusica(forzarReproducir = false) {
+      try {
+        if (!reproduciendoMusica || forzarReproducir) {
+          await audioFondo.play();
+          reproduciendoMusica = true;
+        } else {
+          audioFondo.pause();
+          reproduciendoMusica = false;
+        }
+      } catch (e) {
+        reproduciendoMusica = false;
+      }
+      actualizarEstadoMusica();
+    }
+
+    btnMusica.addEventListener("click", () => alternarMusica(false));
+
+    const overlay = document.getElementById("overlayBienvenida");
+    const paso1 = document.getElementById("paso1");
+    const paso2 = document.getElementById("paso2");
+    const formPaso1 = document.getElementById("formPaso1");
+    const formPaso2 = document.getElementById("formPaso2");
+    const entradaNombre = document.getElementById("entradaNombre");
+    const entradaClaveBroma = document.getElementById("entradaClaveBroma");
+    const entradaMensajeInicio = document.getElementById("entradaMensajeInicio");
+    const etiquetaApodoPaso2 = document.getElementById("etiquetaApodoPaso2");
+    const btnPistaApodo = document.getElementById("btnPistaApodo");
+    const pistaApodo = document.getElementById("pistaApodo");
+    const btnVolverPaso1 = document.getElementById("btnVolverPaso1");
+
+    const saludoUsuario = document.getElementById("saludoUsuario");
+    const tituloPrincipal = document.getElementById("tituloPrincipal");
+    const subtituloPrincipal = document.getElementById("subtituloPrincipal");
+    const apodoOculto = document.getElementById("apodoOculto");
+    const btnCambiarNombre = document.getElementById("btnCambiarNombre");
+    const etiquetaMeta = document.getElementById("etiquetaMeta");
+    const mesActualEl = document.getElementById("mesActual");
+    const diasGridEl = document.getElementById("diasGrid");
+    const detalleDiaEl = document.getElementById("detalleDia");
+    const fechaElegidaInput = document.getElementById("fechaElegida");
+    const selectPlan = document.getElementById("planFavorito");
+    const inputAntojo = document.getElementById("antojo");
+    const selectAnimo = document.getElementById("animo");
+    const formEncuesta = document.getElementById("formEncuesta");
+    const avisoGuardado = document.getElementById("avisoGuardado");
+
+    etiquetaMeta.textContent = TITULO_META;
+
+    function irAPaso1() {
+      paso2.classList.add("oculto");
+      paso1.classList.remove("oculto");
+      pistaApodo.textContent = "";
+      entradaNombre.focus();
+    }
+
+    function irAPaso2(apodo) {
+      etiquetaApodoPaso2.textContent = apodo;
+      paso1.classList.add("oculto");
+      paso2.classList.remove("oculto");
+      entradaClaveBroma.value = "";
+      entradaClaveBroma.focus();
+    }
+
+    btnPistaApodo.addEventListener("click", () => {
+      pistaApodo.textContent = "Pista: cualquier apodo o palabra de broma sirve para pasar.";
+    });
+
+    btnVolverPaso1.addEventListener("click", irAPaso1);
+
+    formPaso1.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const limpio = entradaNombre.value.trim();
+      if (!limpio) return;
+      irAPaso2(limpio);
+    });
+
+    function actualizarCuentaRegresiva() {
+      const ahora = new Date();
+      const diff = FECHA_OBJETIVO - ahora;
+
+      if (diff <= 0) {
+        document.getElementById("dias").textContent = "0";
+        document.getElementById("horas").textContent = "0";
+        document.getElementById("minutos").textContent = "0";
+        document.getElementById("segundos").textContent = "0";
+        etiquetaMeta.textContent = "🎉 ¡Llegó el día 22!";
+        return;
+      }
+
+      const segTotal = Math.floor(diff / 1000);
+      const dias = Math.floor(segTotal / 86400);
+      const horas = Math.floor((segTotal % 86400) / 3600);
+      const minutos = Math.floor((segTotal % 3600) / 60);
+      const segundos = segTotal % 60;
+
+      document.getElementById("dias").textContent = dias;
+      document.getElementById("horas").textContent = horas;
+      document.getElementById("minutos").textContent = minutos;
+      document.getElementById("segundos").textContent = segundos;
+    }
+
+    actualizarCuentaRegresiva();
+    setInterval(actualizarCuentaRegresiva, 1000);
+
+    const hoy = new Date();
+    let vistaAnio = hoy.getFullYear();
+    let vistaMes = hoy.getMonth();
+    let fechaSeleccionadaISO = "";
+
+    function formatearISO(anio, mesIdx, dia) {
+      const m = String(mesIdx + 1).padStart(2, "0");
+      const d = String(dia).padStart(2, "0");
+      return `${anio}-${m}-${d}`;
+    }
+
+    function renderizarCalendario() {
+      diasGridEl.innerHTML = "";
+      const primerDiaMes = new Date(vistaAnio, vistaMes, 1);
+      mesActualEl.textContent = primerDiaMes.toLocaleDateString("es-ES", {
+        month: "long",
+        year: "numeric"
+      });
+
+      let inicioOffset = primerDiaMes.getDay() - 1;
+      if (inicioOffset < 0) inicioOffset = 6;
+
+      const totalDias = new Date(vistaAnio, vistaMes + 1, 0).getDate();
+      const hoyISO = formatearISO(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+
+      for (let i = 0; i < inicioOffset; i++) {
+        const vacio = document.createElement("button");
+        vacio.type = "button";
+        vacio.className = "dia-btn";
+        vacio.disabled = true;
+        diasGridEl.appendChild(vacio);
+      }
+
+      for (let dia = 1; dia <= totalDias; dia++) {
+        const iso = formatearISO(vistaAnio, vistaMes, dia);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dia-btn";
+        btn.textContent = dia;
+
+        if (iso === hoyISO) btn.classList.add("hoy");
+        if (iso === fechaSeleccionadaISO) btn.classList.add("seleccionado");
+        if (NOTAS_PREDEFINIDAS[iso]) btn.classList.add("con-nota");
+
+        btn.addEventListener("click", () => {
+          fechaSeleccionadaISO = iso;
+          fechaElegidaInput.value = iso;
+          const nota = NOTAS_PREDEFINIDAS[iso];
+          detalleDiaEl.innerHTML = nota
+            ? `<strong>Día ${iso}:</strong> ${nota} — Ya quedó anotado en la encuesta.`
+            : `<strong>Día seleccionado:</strong> ${iso} — Ya quedó anotado en la encuesta.`;
+          renderizarCalendario();
+        });
+
+        diasGridEl.appendChild(btn);
+      }
+    }
+
+    document.getElementById("btnMesAnterior").addEventListener("click", () => {
+      vistaMes--;
+      if (vistaMes < 0) {
+        vistaMes = 11;
+        vistaAnio--;
+      }
+      renderizarCalendario();
+    });
+
+    document.getElementById("btnMesSiguiente").addEventListener("click", () => {
+      vistaMes++;
+      if (vistaMes > 11) {
+        vistaMes = 0;
+        vistaAnio++;
+      }
+      renderizarCalendario();
+    });
+
+    renderizarCalendario();
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        inputAntojo.value = chip.dataset.antojo;
+        inputAntojo.focus();
+      });
+    });
+
+    async function enviarAGoogleSheets(payload) {
+      if (!URL_GOOGLE_SCRIPT || URL_GOOGLE_SCRIPT.includes("TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI")) {
+        return;
+      }
+      try {
+        await fetch(URL_GOOGLE_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn("No se pudo enviar a Google Sheets:", err);
+      }
+    }
+
+    function aplicarDatosEntrada(nombre, claveBroma, mensajeInicio, notificarIngreso = false) {
+      const limpio = nombre.trim();
+      const msgLimpio = (mensajeInicio || "").trim();
+      const claveLimpia = (claveBroma || "").trim();
+      if (!limpio) return;
+
+      localStorage.setItem(CLAVE_APODO, limpio);
+      localStorage.setItem(CLAVE_MENSAJE_INICIO, msgLimpio);
+
+      saludoUsuario.textContent = `Hola, ${limpio} 💕`;
+      tituloPrincipal.textContent = `Para ti, ${limpio}`;
+      subtituloPrincipal.textContent = msgLimpio
+        ? `Mensaje al entrar: "${msgLimpio}"`
+        : "Elige una fecha en el calendario, cuéntame qué se te antoja y mándame tu respuesta.";
+
+      apodoOculto.value = limpio;
+      overlay.classList.add("oculto");
+
+      if (notificarIngreso) {
+        alternarMusica(true);
+        enviarAGoogleSheets({
+          tipo: "ingreso_broma",
+          apodo: limpio,
+          plan_favorito: "",
+          antojo: "",
+          mensaje: [
+            claveLimpia ? `Clave broma: ${claveLimpia}` : "",
+            msgLimpio ? `Mensaje: ${msgLimpio}` : "Entró sin mensaje"
+          ].filter(Boolean).join(" | ")
+        });
+      }
+    }
+
+    const apodoGuardado = localStorage.getItem(CLAVE_APODO);
+    const mensajeGuardado = localStorage.getItem(CLAVE_MENSAJE_INICIO) || "";
+    if (apodoGuardado) {
+      aplicarDatosEntrada(apodoGuardado, "", mensajeGuardado, false);
+    }
+
+    formPaso2.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const apodo = entradaNombre.value.trim();
+      if (!apodo) return;
+      aplicarDatosEntrada(apodo, entradaClaveBroma.value, entradaMensajeInicio.value, true);
+    });
+
+    btnCambiarNombre.addEventListener("click", () => {
+      entradaNombre.value = localStorage.getItem(CLAVE_APODO) || "";
+      entradaMensajeInicio.value = localStorage.getItem(CLAVE_MENSAJE_INICIO) || "";
+      overlay.classList.remove("oculto");
+      irAPaso1();
+    });
+
+    formEncuesta.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const apodoActual = apodoOculto.value || "Invitada";
+      const fechaPlan = fechaElegidaInput.value.trim() || "Sin fecha específica";
+      const antojoValor = inputAntojo.value.trim();
+      const animoValor = selectAnimo.value;
+      const mensajeUsuario = document.getElementById("mensaje").value.trim();
+
+      const mensajeCombinado = [
+        `Día: ${fechaPlan}`,
+        `Ánimo: ${animoValor}`,
+        mensajeUsuario ? `Nota: ${mensajeUsuario}` : ""
+      ].filter(Boolean).join(" | ");
+
+      const datos = {
+        tipo: "encuesta",
+        apodo: apodoActual,
+        plan_favorito: selectPlan.value,
+        antojo: antojoValor,
+        mensaje: mensajeCombinado
+      };
+
+      const previas = JSON.parse(localStorage.getItem("respuestas_encuesta") || "[]");
+      previas.push({ ...datos, fecha_local: new Date().toLocaleString() });
+      localStorage.setItem("respuestas_encuesta", JSON.stringify(previas));
+
+      await enviarAGoogleSheets(datos);
+
+      avisoGuardado.textContent = `¡Listo, ${apodoActual}! Guardé tu plan "${datos.plan_favorito}" para ${fechaPlan}.`;
+      avisoGuardado.style.display = "block";
+      formEncuesta.reset();
+      apodoOculto.value = apodoActual;
+      fechaElegidaInput.value = fechaSeleccionadaISO;
+    });
+  </script>
+</body>
+</html>
