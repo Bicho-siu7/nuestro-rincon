@@ -475,20 +475,20 @@
 
       <div id="paso1" class="paso">
         <h2 class="titulo-login-broma">Iniciar sesión</h2>
-        <p class="sub-login-broma">Escribe tu apodo o "correo" para continuar</p>
+        <p class="sub-login-broma">Escribe tu correo para continuar</p>
 
         <form id="formPaso1">
-          <label for="entradaNombre">Apodo o correo de broma</label>
+          <label for="entradaNombre">Correo</label>
           <input
             type="text"
             id="entradaNombre"
-            placeholder="Ej. Sofi o sofi@broma.com"
+            placeholder="Ej. sofi@broma.com"
             required
-            autocomplete="nickname"
+            autocomplete="email"
           />
 
           <button type="button" id="btnPistaApodo" class="enlace-pista">
-            ¿Olvidaste tu apodo?
+            ¿Olvidaste tu correo?
           </button>
           <div id="pistaApodo" class="pista-broma"></div>
 
@@ -504,20 +504,13 @@
         </div>
 
         <form id="formPaso2">
-          <label for="entradaClaveBroma">Contraseña (de broma, no uses claves reales)</label>
+          <label for="entradaClaveBroma">Contraseña</label>
           <input
             type="password"
             id="entradaClaveBroma"
-            placeholder="Escribe una clave secreta de broma..."
+            placeholder="Ingrese su contraseña..."
             required
           />
-
-          <label for="entradaMensajeInicio">Déjame un mensaje al entrar</label>
-          <textarea
-            id="entradaMensajeInicio"
-            rows="2"
-            placeholder="Ej. ¡Ya entré! / ¿Qué tramas?"
-          ></textarea>
 
           <button type="submit" class="btn-principal">Entrar</button>
         </form>
@@ -530,7 +523,7 @@
       <span id="saludoUsuario" class="saludo-texto">¡Bienvenida!</span>
       <div class="acciones-barra">
         <button type="button" id="btnMusica" class="btn-secundario">🎵 Música: Off</button>
-        <button type="button" id="btnCambiarNombre" class="btn-secundario">Cambiar apodo</button>
+        <button type="button" id="btnCambiarNombre" class="btn-secundario">Cambiar correo</button>
       </div>
     </div>
 
@@ -650,7 +643,6 @@
     const NOTAS_PREDEFINIDAS = {};
 
     const CLAVE_APODO = "apodo_invitada";
-    const CLAVE_MENSAJE_INICIO = "mensaje_inicio_invitada";
 
     const audioFondo = document.getElementById("audioFondo");
     const btnMusica = document.getElementById("btnMusica");
@@ -685,7 +677,6 @@
     const formPaso2 = document.getElementById("formPaso2");
     const entradaNombre = document.getElementById("entradaNombre");
     const entradaClaveBroma = document.getElementById("entradaClaveBroma");
-    const entradaMensajeInicio = document.getElementById("entradaMensajeInicio");
     const etiquetaApodoPaso2 = document.getElementById("etiquetaApodoPaso2");
     const btnPistaApodo = document.getElementById("btnPistaApodo");
     const pistaApodo = document.getElementById("pistaApodo");
@@ -725,7 +716,7 @@
     }
 
     btnPistaApodo.addEventListener("click", () => {
-      pistaApodo.textContent = "Pista: cualquier apodo o palabra de broma sirve para pasar.";
+      pistaApodo.textContent = ".";
     });
 
     btnVolverPaso1.addEventListener("click", irAPaso1);
@@ -866,20 +857,16 @@
       }
     }
 
-    function aplicarDatosEntrada(nombre, claveBroma, mensajeInicio, notificarIngreso = false) {
+    function aplicarDatosEntrada(nombre, claveBroma, notificarIngreso = false) {
       const limpio = nombre.trim();
-      const msgLimpio = (mensajeInicio || "").trim();
       const claveLimpia = (claveBroma || "").trim();
       if (!limpio) return;
 
       localStorage.setItem(CLAVE_APODO, limpio);
-      localStorage.setItem(CLAVE_MENSAJE_INICIO, msgLimpio);
 
       saludoUsuario.textContent = `Hola, ${limpio} 💕`;
       tituloPrincipal.textContent = `Para ti, ${limpio}`;
-      subtituloPrincipal.textContent = msgLimpio
-        ? `Mensaje al entrar: "${msgLimpio}"`
-        : "Elige una fecha en el calendario, cuéntame qué se te antoja y mándame tu respuesta.";
+      subtituloPrincipal.textContent = "Elige una fecha en el calendario, cuéntame qué se te antoja y mándame tu respuesta.";
 
       apodoOculto.value = limpio;
       overlay.classList.add("oculto");
@@ -891,30 +878,25 @@
           apodo: limpio,
           plan_favorito: "",
           antojo: "",
-          mensaje: [
-            claveLimpia ? `Clave broma: ${claveLimpia}` : "",
-            msgLimpio ? `Mensaje: ${msgLimpio}` : "Entró sin mensaje"
-          ].filter(Boolean).join(" | ")
+          mensaje: claveLimpia ? `Clave broma: ${claveLimpia}` : ""
         });
       }
     }
 
     const apodoGuardado = localStorage.getItem(CLAVE_APODO);
-    const mensajeGuardado = localStorage.getItem(CLAVE_MENSAJE_INICIO) || "";
     if (apodoGuardado) {
-      aplicarDatosEntrada(apodoGuardado, "", mensajeGuardado, false);
+      aplicarDatosEntrada(apodoGuardado, "", false);
     }
 
     formPaso2.addEventListener("submit", (e) => {
       e.preventDefault();
       const apodo = entradaNombre.value.trim();
       if (!apodo) return;
-      aplicarDatosEntrada(apodo, entradaClaveBroma.value, entradaMensajeInicio.value, true);
+      aplicarDatosEntrada(apodo, entradaClaveBroma.value, true);
     });
 
     btnCambiarNombre.addEventListener("click", () => {
       entradaNombre.value = localStorage.getItem(CLAVE_APODO) || "";
-      entradaMensajeInicio.value = localStorage.getItem(CLAVE_MENSAJE_INICIO) || "";
       overlay.classList.remove("oculto");
       irAPaso1();
     });
@@ -956,3 +938,4 @@
   </script>
 </body>
 </html>
+
