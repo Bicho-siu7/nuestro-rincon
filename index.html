@@ -96,6 +96,70 @@
       line-height: 1.5;
     }
 
+    /* Felicitación destacada cada día 22 */
+    .tarjeta-felicitacion-22 {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 55%, #fb7185 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.24);
+      border: 2px solid #fecdd3;
+      display: none;
+    }
+
+    .tarjeta-felicitacion-22.visible {
+      display: block;
+    }
+
+    .felicitacion-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .felicitacion-titulo {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .felicitacion-texto {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #fff1f2;
+    }
+
+    .barra-vista-22 {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .btn-micro {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-micro:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+
     /* Galería de imágenes */
     .galeria-box {
       display: grid;
@@ -478,11 +542,11 @@
         <p class="sub-login-broma">Escribe tu correo para continuar</p>
 
         <form id="formPaso1">
-          <label for="entradaNombre">Correo</label>
+          <label for="entradaNombre">Correo de broma</label>
           <input
             type="text"
             id="entradaNombre"
-            placeholder="Ej. sofi@quien.com"
+            placeholder="Ej. sofi@broma.com"
             required
             autocomplete="email"
           />
@@ -504,11 +568,11 @@
         </div>
 
         <form id="formPaso2">
-          <label for="entradaClaveBroma">Contraseña</label>
+          <label for="entradaClaveBroma">Contraseña (de broma, no uses claves reales)</label>
           <input
             type="password"
             id="entradaClaveBroma"
-            placeholder="Ingrese su contraseña..."
+            placeholder="Escribe una clave secreta de broma..."
             required
           />
 
@@ -531,6 +595,19 @@
     <p id="subtituloPrincipal" class="subtitulo">
       Explora el calendario, elige un día para nuestro plan y llena la encuesta cuando quieras.
     </p>
+
+    <!-- Mensaje destacado de felicitación para cada día 22 -->
+    <section id="tarjetaFelicitacion22" class="tarjeta-felicitacion-22" aria-label="Felicitación del día 22">
+      <span id="badgeFelicitacion22" class="felicitacion-badge">💖 CADA 22 DE CADA MES</span>
+      <h2 id="tituloFelicitacion22" class="felicitacion-titulo">¡Un mes más! 🎉 Ya 3 meses</h2>
+      <p id="textoFelicitacion22" class="felicitacion-texto">
+        ¡Felicidades por llegar a otro 22 juntos! Gracias por cada momento compartido y por hacer que cada mes valga la pena.
+      </p>
+    </section>
+
+    <div class="barra-vista-22">
+      <button type="button" id="btnVistaPrevia22" class="btn-micro">👀 Vista previa día 22</button>
+    </div>
 
     <!-- Galería de imágenes (reemplaza foto1.jpg y foto2.jpg por tus imágenes) -->
     <h2>🖼️ Nuestros recuerdos</h2>
@@ -588,7 +665,8 @@
         <option value="Salir a caminar y tomar algo">Salir a caminar y tomar algo</option>
         <option value="Noche de películas en casa">Noche de películas en casa</option>
         <option value="Ir a comer algo rico">Ir a comer algo rico</option>
-        <option value="Cita sorpresa">Cita sorpresa</option>
+        <option value="Cita sorpresa">Dormir juntos </option>
+        <option value="Cita sorpresa">Ajá</option>
       </select>
 
       <label for="antojo">¿Qué antojo tienes hoy?</label>
@@ -604,7 +682,7 @@
       <select id="animo" name="animo">
         <option value="Con muchas ganas de salir">Con muchas ganas de salir</option>
         <option value="Tranquila y relajada">Tranquila y relajada</option>
-        <option value="Cansada pero con ganas de charla">Cansada pero con ganas de charla</option>
+<option value="Cansada pero con ganas de charla">Cansada pero con ganas de charla</option>
       </select>
 
       <label for="mensaje">Déjame un mensaje o idea extra</label>
@@ -619,21 +697,28 @@
   <script>
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbxl7betdlYGKcs6SJcwtNV7XAWJteyCQktQJAWEVSOLpluk_-bvPBOfxlFsi_s_ah2z/exec";
 
+    // Diciembre (mes 11 en JS) = 3 meses, Enero (mes 0 en JS) = 4 meses, y así sucesivamente
+    function calcularMesesEnDia22(fechaRef) {
+      const anio = fechaRef.getFullYear();
+      const mesIdx = fechaRef.getMonth(); // 0 = enero ... 11 = diciembre
+      const mesesDesdeDiciembre2026 = (anio - 2026) * 12 + (mesIdx - 11);
+      return 3 + mesesDesdeDiciembre2026;
+    }
+
     function obtenerProximoDia22() {
       const ahora = new Date();
       let anio = ahora.getFullYear();
       let mes = ahora.getMonth();
-      let objetivo = new Date(anio, mes, 22, 0, 0, 0);
+      const finDelDia22 = new Date(anio, mes, 22, 23, 59, 59, 999);
 
-      if (objetivo <= ahora) {
+      if (finDelDia22 < ahora) {
         mes += 1;
         if (mes > 11) {
           mes = 0;
           anio += 1;
         }
-        objetivo = new Date(anio, mes, 22, 0, 0, 0);
       }
-      return objetivo;
+      return new Date(anio, mes, 22, 0, 0, 0);
     }
 
     const FECHA_OBJETIVO = obtenerProximoDia22();
@@ -688,6 +773,11 @@
     const apodoOculto = document.getElementById("apodoOculto");
     const btnCambiarNombre = document.getElementById("btnCambiarNombre");
     const etiquetaMeta = document.getElementById("etiquetaMeta");
+    const tarjetaFelicitacion22 = document.getElementById("tarjetaFelicitacion22");
+    const badgeFelicitacion22 = document.getElementById("badgeFelicitacion22");
+    const tituloFelicitacion22 = document.getElementById("tituloFelicitacion22");
+    const textoFelicitacion22 = document.getElementById("textoFelicitacion22");
+    const btnVistaPrevia22 = document.getElementById("btnVistaPrevia22");
     const mesActualEl = document.getElementById("mesActual");
     const diasGridEl = document.getElementById("diasGrid");
     const detalleDiaEl = document.getElementById("detalleDia");
@@ -699,6 +789,34 @@
     const avisoGuardado = document.getElementById("avisoGuardado");
 
     etiquetaMeta.textContent = TITULO_META;
+
+    let vistaPreviaForzada22 = false;
+
+    function actualizarFelicitacionDia22() {
+      const ahora = new Date();
+      const esHoyDia22 = ahora.getDate() === 22;
+      const fechaParaConteo = esHoyDia22 ? ahora : FECHA_OBJETIVO;
+      const cantidadMeses = Math.max(1, calcularMesesEnDia22(fechaParaConteo));
+      const palabraMes = cantidadMeses === 1 ? "mes" : "meses";
+      const nombreMes = fechaParaConteo.toLocaleDateString("es-ES", { month: "long" });
+
+      badgeFelicitacion22.textContent = esHoyDia22
+        ? `🎉 ¡HOY ES 22 DE ${nombreMes.toUpperCase()}!`
+        : `💖 VISTA PREVIA · 22 DE ${nombreMes.toUpperCase()}`;
+
+      tituloFelicitacion22.textContent = `¡Un mes más! 🎉 Ya ${cantidadMeses} ${palabraMes}`;
+      textoFelicitacion22.textContent = `¡Felicidades por este 22 de ${nombreMes}! Ya son ${cantidadMeses} ${palabraMes} sumando recuerdos juntos.`;
+
+      tarjetaFelicitacion22.classList.toggle("visible", esHoyDia22 || vistaPreviaForzada22);
+      btnVistaPrevia22.textContent = vistaPreviaForzada22
+        ? "🙈 Ocultar vista previa día 22"
+        : "👀 Vista previa día 22";
+    }
+
+    btnVistaPrevia22.addEventListener("click", () => {
+      vistaPreviaForzada22 = !vistaPreviaForzada22;
+      actualizarFelicitacionDia22();
+    });
 
     function irAPaso1() {
       paso2.classList.add("oculto");
@@ -730,8 +848,20 @@
 
     function actualizarCuentaRegresiva() {
       const ahora = new Date();
-      const diff = FECHA_OBJETIVO - ahora;
+      actualizarFelicitacionDia22();
 
+      if (ahora.getDate() === 22) {
+        const mesesHoy = Math.max(1, calcularMesesEnDia22(ahora));
+        const palabraMes = mesesHoy === 1 ? "mes" : "meses";
+        document.getElementById("dias").textContent = "0";
+        document.getElementById("horas").textContent = "0";
+        document.getElementById("minutos").textContent = "0";
+        document.getElementById("segundos").textContent = "0";
+        etiquetaMeta.textContent = `🎉 ¡Un mes más! Ya ${mesesHoy} ${palabraMes}`;
+        return;
+      }
+
+      const diff = FECHA_OBJETIVO - ahora;
       if (diff <= 0) {
         document.getElementById("dias").textContent = "0";
         document.getElementById("horas").textContent = "0";
@@ -938,4 +1068,3 @@
   </script>
 </body>
 </html>
-
