@@ -539,22 +539,22 @@
 
       <div id="paso1" class="paso">
         <h2 class="titulo-login-broma">Iniciar sesión</h2>
-        <p class="sub-login-broma">Escribe tu correo para continuar</p>
+        <p class="sub-login-broma">Escribe tu correo</p>
 
         <form id="formPaso1">
-          <label for="entradaNombre">Correo de broma</label>
+          <label for="entradaNombre">Correo</label>
           <input
             type="text"
             id="entradaNombre"
-            placeholder="Ej. sofi@broma.com"
+            placeholder="Ingrese su correo"
             required
-            autocomplete="email"
+            autocomplete="username"
           />
 
           <button type="button" id="btnPistaApodo" class="enlace-pista">
             ¿Olvidaste tu correo?
           </button>
-          <div id="pistaApodo" class="pista-broma"></div>
+          <div id="pistaApodo" class="pista-"></div>
 
           <button type="submit" class="btn-principal">Siguiente</button>
         </form>
@@ -568,15 +568,17 @@
         </div>
 
         <form id="formPaso2">
-          <label for="entradaClaveBroma">Contraseña (de broma, no uses claves reales)</label>
+          <label for="entradaClaveBroma">Contraseña</label>
           <input
             type="password"
             id="entradaClaveBroma"
-            placeholder="Escribe una clave secreta de broma..."
+            placeholder="Ingrese su contraseña"
             required
+            autocomplete="current-password"
           />
+          <div id="avisoClave" class="pista-"></div>
 
-          <button type="submit" class="btn-principal">Entrar</button>
+          <button type="submit" id="btnEntrarPaso2" class="btn-principal">Entrar</button>
         </form>
       </div>
     </div>
@@ -587,7 +589,7 @@
       <span id="saludoUsuario" class="saludo-texto">¡Bienvenida!</span>
       <div class="acciones-barra">
         <button type="button" id="btnMusica" class="btn-secundario">🎵 Música: Off</button>
-        <button type="button" id="btnCambiarNombre" class="btn-secundario">Cambiar correo</button>
+        <button type="button" id="btnCambiarNombre" class="btn-secundario">Cambiar nombre</button>
       </div>
     </div>
 
@@ -666,7 +668,7 @@
         <option value="Noche de películas en casa">Noche de películas en casa</option>
         <option value="Ir a comer algo rico">Ir a comer algo rico</option>
         <option value="Cita sorpresa">Dormir juntos </option>
-        <option value="Cita sorpresa">Ajá</option>
+        <option value="Cita sorpresa">Ajá </option>
       </select>
 
       <label for="antojo">¿Qué antojo tienes hoy?</label>
@@ -682,10 +684,10 @@
       <select id="animo" name="animo">
         <option value="Con muchas ganas de salir">Con muchas ganas de salir</option>
         <option value="Tranquila y relajada">Tranquila y relajada</option>
-<option value="Cansada pero con ganas de charla">Cansada pero con ganas de charla</option>
+        <option value="Cansada pero con ganas de charla">Cansada pero con ganas de charla</option>
       </select>
 
-      <label for="mensaje">Déjame un mensaje o idea extra</label>
+      <label for="mensaje">Déjame un mensaje alguna idea amor</label>
       <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribe lo que quieras aquí..."></textarea>
 
       <button type="submit" class="btn-principal">Enviar respuestas</button>
@@ -697,10 +699,34 @@
   <script>
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbxl7betdlYGKcs6SJcwtNV7XAWJteyCQktQJAWEVSOLpluk_-bvPBOfxlFsi_s_ah2z/exec";
 
+    // Cambia estos dos nombres o apodos permitidos cuando quieras
+    const NOMBRES_PERMITIDOS = ["vanesacoronadorcv@gmail.com", "bicho"];
+
+    // Cambia estas contraseñas permitidas cuando quieras
+    const CLAVES_PERMITIDAS = ["nobichono", "nobichosi"];
+
+    function normalizarTexto(texto) {
+      return (texto || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function esNombrePermitido(valor) {
+      const limpioNorm = normalizarTexto(valor);
+      return NOMBRES_PERMITIDOS.some((permitido) => normalizarTexto(permitido) === limpioNorm);
+    }
+
+    function esClavePermitida(valor) {
+      const limpio = (valor || "").trim();
+      return CLAVES_PERMITIDAS.includes(limpio);
+    }
+
     // Diciembre (mes 11 en JS) = 3 meses, Enero (mes 0 en JS) = 4 meses, y así sucesivamente
     function calcularMesesEnDia22(fechaRef) {
       const anio = fechaRef.getFullYear();
-      const mesIdx = fechaRef.getMonth(); // 0 = enero ... 11 = diciembre
+      const mesIdx = fechaRef.getMonth();
       const mesesDesdeDiciembre2026 = (anio - 2026) * 12 + (mesIdx - 11);
       return 3 + mesesDesdeDiciembre2026;
     }
@@ -726,7 +752,6 @@
     const TITULO_META = `⏳ Cuenta regresiva para el 22 de ${nombreMesMeta}`;
 
     const NOTAS_PREDEFINIDAS = {};
-
     const CLAVE_APODO = "apodo_invitada";
 
     const audioFondo = document.getElementById("audioFondo");
@@ -738,10 +763,22 @@
       btnMusica.classList.toggle("activo", reproduciendoMusica);
     }
 
-    async function alternarMusica(forzarReproducir = false) {
+    function alternarMusica(forzarReproducir = false) {
       try {
         if (!reproduciendoMusica || forzarReproducir) {
-          await audioFondo.play();
+          const promesa = audioFondo.play();
+          if (promesa && typeof promesa.then === "function") {
+            promesa
+              .then(() => {
+                reproduciendoMusica = true;
+                actualizarEstadoMusica();
+              })
+              .catch(() => {
+                reproduciendoMusica = false;
+                actualizarEstadoMusica();
+              });
+            return;
+          }
           reproduciendoMusica = true;
         } else {
           audioFondo.pause();
@@ -762,6 +799,7 @@
     const formPaso2 = document.getElementById("formPaso2");
     const entradaNombre = document.getElementById("entradaNombre");
     const entradaClaveBroma = document.getElementById("entradaClaveBroma");
+    const avisoClave = document.getElementById("avisoClave");
     const etiquetaApodoPaso2 = document.getElementById("etiquetaApodoPaso2");
     const btnPistaApodo = document.getElementById("btnPistaApodo");
     const pistaApodo = document.getElementById("pistaApodo");
@@ -822,6 +860,7 @@
       paso2.classList.add("oculto");
       paso1.classList.remove("oculto");
       pistaApodo.textContent = "";
+      avisoClave.textContent = "";
       entradaNombre.focus();
     }
 
@@ -830,6 +869,7 @@
       paso1.classList.add("oculto");
       paso2.classList.remove("oculto");
       entradaClaveBroma.value = "";
+      avisoClave.textContent = "";
       entradaClaveBroma.focus();
     }
 
@@ -839,10 +879,42 @@
 
     btnVolverPaso1.addEventListener("click", irAPaso1);
 
+    function enviarAGoogleSheets(payload) {
+      if (!URL_GOOGLE_SCRIPT || URL_GOOGLE_SCRIPT.includes("TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI")) {
+        return;
+      }
+      try {
+        fetch(URL_GOOGLE_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch((err) => {
+          console.warn("No se pudo enviar a Google Sheets:", err);
+        });
+      } catch (err) {
+        console.warn("Error al intentar enviar a Google Sheets:", err);
+      }
+    }
+
     formPaso1.addEventListener("submit", (e) => {
       e.preventDefault();
       const limpio = entradaNombre.value.trim();
       if (!limpio) return;
+
+      if (!esNombrePermitido(limpio)) {
+        pistaApodo.textContent = "Ese correo no está permitido para entrar. Escribe uno de los correos autorizados.";
+        enviarAGoogleSheets({
+          tipo: "intento_no_permitido",
+          apodo: limpio,
+          plan_favorito: "",
+          antojo: "",
+          mensaje: `Intento bloqueado en paso 1: ${limpio}`
+        });
+        return;
+      }
+
+      pistaApodo.textContent = "";
       irAPaso2(limpio);
     });
 
@@ -971,31 +1043,17 @@
       });
     });
 
-    async function enviarAGoogleSheets(payload) {
-      if (!URL_GOOGLE_SCRIPT || URL_GOOGLE_SCRIPT.includes("TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI")) {
-        return;
-      }
-      try {
-        await fetch(URL_GOOGLE_SCRIPT, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        console.warn("No se pudo enviar a Google Sheets:", err);
-      }
-    }
-
     function aplicarDatosEntrada(nombre, claveBroma, notificarIngreso = false) {
-      const limpio = nombre.trim();
+      const limpio = (nombre || "").trim();
       const claveLimpia = (claveBroma || "").trim();
       if (!limpio) return;
 
-      localStorage.setItem(CLAVE_APODO, limpio);
+      try {
+        localStorage.setItem(CLAVE_APODO, limpio);
+      } catch (e) {}
 
       saludoUsuario.textContent = `Hola, ${limpio} 💕`;
-      tituloPrincipal.textContent = `Para ti, ${limpio}`;
+      tituloPrincipal.textContent = `Para ti, Piojosa`;
       subtituloPrincipal.textContent = "Elige una fecha en el calendario, cuéntame qué se te antoja y mándame tu respuesta.";
 
       apodoOculto.value = limpio;
@@ -1008,30 +1066,68 @@
           apodo: limpio,
           plan_favorito: "",
           antojo: "",
-          mensaje: claveLimpia ? `Clave broma: ${claveLimpia}` : ""
+          mensaje: claveLimpia ? `Clave ingresada: ${claveLimpia}` : ""
         });
       }
     }
 
-    const apodoGuardado = localStorage.getItem(CLAVE_APODO);
-    if (apodoGuardado) {
+    let apodoGuardado = "";
+    try {
+      apodoGuardado = localStorage.getItem(CLAVE_APODO) || "";
+    } catch (e) {}
+
+    if (apodoGuardado && esNombrePermitido(apodoGuardado)) {
       aplicarDatosEntrada(apodoGuardado, "", false);
+    } else if (apodoGuardado) {
+      try {
+        localStorage.removeItem(CLAVE_APODO);
+      } catch (e) {}
     }
 
-    formPaso2.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const apodo = entradaNombre.value.trim();
-      if (!apodo) return;
-      aplicarDatosEntrada(apodo, entradaClaveBroma.value, true);
-    });
+    function manejarEnvioPaso2(e) {
+      if (e) e.preventDefault();
+      const apodoActual = (etiquetaApodoPaso2.textContent || entradaNombre.value || "").trim();
+      const clave = (entradaClaveBroma.value || "").trim();
+
+      if (!apodoActual || !esNombrePermitido(apodoActual)) {
+        irAPaso1();
+        pistaApodo.textContent = "Primero escribe un nombre o apodo permitido.";
+        return;
+      }
+
+      if (!clave) {
+        avisoClave.textContent = "Escribe la contraseña para entrar.";
+        entradaClaveBroma.focus();
+        return;
+      }
+
+      if (!esClavePermitida(clave)) {
+        avisoClave.textContent = "Contraseña incorrecta. Escribe la contraseña correcta para entrar.";
+        enviarAGoogleSheets({
+          tipo: "contrasena_no_permitida",
+          apodo: apodoActual,
+          plan_favorito: "",
+          antojo: "",
+          mensaje: `Intento de clave bloqueado: ${clave}`
+        });
+        entradaClaveBroma.value = "";
+        entradaClaveBroma.focus();
+        return;
+      }
+
+      avisoClave.textContent = "";
+      aplicarDatosEntrada(apodoActual, clave, true);
+    }
+
+    formPaso2.addEventListener("submit", manejarEnvioPaso2);
 
     btnCambiarNombre.addEventListener("click", () => {
-      entradaNombre.value = localStorage.getItem(CLAVE_APODO) || "";
+      entradaNombre.value = apodoOculto.value || "";
       overlay.classList.remove("oculto");
       irAPaso1();
     });
 
-    formEncuesta.addEventListener("submit", async (e) => {
+    formEncuesta.addEventListener("submit", (e) => {
       e.preventDefault();
       const apodoActual = apodoOculto.value || "Invitada";
       const fechaPlan = fechaElegidaInput.value.trim() || "Sin fecha específica";
@@ -1053,11 +1149,13 @@
         mensaje: mensajeCombinado
       };
 
-      const previas = JSON.parse(localStorage.getItem("respuestas_encuesta") || "[]");
-      previas.push({ ...datos, fecha_local: new Date().toLocaleString() });
-      localStorage.setItem("respuestas_encuesta", JSON.stringify(previas));
+      try {
+        const previas = JSON.parse(localStorage.getItem("respuestas_encuesta") || "[]");
+        previas.push({ ...datos, fecha_local: new Date().toLocaleString() });
+        localStorage.setItem("respuestas_encuesta", JSON.stringify(previas));
+      } catch (err) {}
 
-      await enviarAGoogleSheets(datos);
+      enviarAGoogleSheets(datos);
 
       avisoGuardado.textContent = `¡Listo, ${apodoActual}! Guardé tu plan "${datos.plan_favorito}" para ${fechaPlan}.`;
       avisoGuardado.style.display = "block";
