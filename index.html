@@ -539,14 +539,14 @@
 
       <div id="paso1" class="paso">
         <h2 class="titulo-login-broma">Iniciar sesión</h2>
-        <p class="sub-login-broma">Escribe tu correo</p>
+        <p class="sub-login-broma">Ingrese su correo</p>
 
         <form id="formPaso1">
           <label for="entradaNombre">Correo</label>
           <input
             type="text"
             id="entradaNombre"
-            placeholder="Ingrese su correo"
+            placeholder="Escribe su correo"
             required
             autocomplete="username"
           />
@@ -554,7 +554,7 @@
           <button type="button" id="btnPistaApodo" class="enlace-pista">
             ¿Olvidaste tu correo?
           </button>
-          <div id="pistaApodo" class="pista-"></div>
+          <div id="pistaApodo" class="pista-broma"></div>
 
           <button type="submit" class="btn-principal">Siguiente</button>
         </form>
@@ -572,11 +572,11 @@
           <input
             type="password"
             id="entradaClaveBroma"
-            placeholder="Ingrese su contraseña"
+            placeholder="Escribe la contraseña"
             required
             autocomplete="current-password"
           />
-          <div id="avisoClave" class="pista-"></div>
+          <div id="avisoClave" class="pista-broma"></div>
 
           <button type="submit" id="btnEntrarPaso2" class="btn-principal">Entrar</button>
         </form>
@@ -590,6 +590,7 @@
       <div class="acciones-barra">
         <button type="button" id="btnMusica" class="btn-secundario">🎵 Música: Off</button>
         <button type="button" id="btnCambiarNombre" class="btn-secundario">Cambiar nombre</button>
+        <button type="button" id="btnCerrarSesion" class="btn-secundario">Cerrar sesión</button>
       </div>
     </div>
 
@@ -667,8 +668,8 @@
         <option value="Salir a caminar y tomar algo">Salir a caminar y tomar algo</option>
         <option value="Noche de películas en casa">Noche de películas en casa</option>
         <option value="Ir a comer algo rico">Ir a comer algo rico</option>
-        <option value="Cita sorpresa">Dormir juntos </option>
-        <option value="Cita sorpresa">Ajá </option>
+        <option value="Cita sorpresa">Dormir juntos</option>
+        <option value="Cita sorpresa">Ajá</option>
       </select>
 
       <label for="antojo">¿Qué antojo tienes hoy?</label>
@@ -687,7 +688,7 @@
         <option value="Cansada pero con ganas de charla">Cansada pero con ganas de charla</option>
       </select>
 
-      <label for="mensaje">Déjame un mensaje alguna idea amor</label>
+      <label for="mensaje">Déjame un mensaje o alguna idea amor</label>
       <textarea id="mensaje" name="mensaje" rows="3" placeholder="Escribe lo que quieras aquí..."></textarea>
 
       <button type="submit" class="btn-principal">Enviar respuestas</button>
@@ -810,6 +811,7 @@
     const subtituloPrincipal = document.getElementById("subtituloPrincipal");
     const apodoOculto = document.getElementById("apodoOculto");
     const btnCambiarNombre = document.getElementById("btnCambiarNombre");
+    const btnCerrarSesion = document.getElementById("btnCerrarSesion");
     const etiquetaMeta = document.getElementById("etiquetaMeta");
     const tarjetaFelicitacion22 = document.getElementById("tarjetaFelicitacion22");
     const badgeFelicitacion22 = document.getElementById("badgeFelicitacion22");
@@ -903,7 +905,7 @@
       if (!limpio) return;
 
       if (!esNombrePermitido(limpio)) {
-        pistaApodo.textContent = "Ese correo no está permitido para entrar. Escribe uno de los correos autorizados.";
+        pistaApodo.textContent = "Ese nombre no está permitido para entrar. Escribe uno de los nombres autorizados.";
         enviarAGoogleSheets({
           tipo: "intento_no_permitido",
           apodo: limpio,
@@ -1123,6 +1125,26 @@
 
     btnCambiarNombre.addEventListener("click", () => {
       entradaNombre.value = apodoOculto.value || "";
+      overlay.classList.remove("oculto");
+      irAPaso1();
+    });
+
+    btnCerrarSesion.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(CLAVE_APODO);
+      } catch (e) {}
+
+      if (reproduciendoMusica) {
+        alternarMusica(false);
+      }
+
+      apodoOculto.value = "";
+      entradaNombre.value = "";
+      entradaClaveBroma.value = "";
+      saludoUsuario.textContent = "¡Bienvenida!";
+      tituloPrincipal.textContent = "Nuestro rincón";
+      subtituloPrincipal.textContent = "Explora el calendario, elige un día para nuestro plan y llena la encuesta cuando quieras.";
+
       overlay.classList.remove("oculto");
       irAPaso1();
     });
